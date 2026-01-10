@@ -15,7 +15,6 @@
 #include <limits.h>
 #include <time.h>
 #include <sys/time.h>
-#include <linux/kernel.h>       /* for struct sysinfo */
 #include <sys/sysinfo.h>
 #include <errno.h>
 #include "auxiliary.h"
