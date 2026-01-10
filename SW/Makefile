@@ -1,7 +1,7 @@
 # My makefile
 
 # Name of the project - HAPCAN, MQTT, and Socket Gateway
-PROJ_NAME=HMSG
+PROJ_NAME=hmsg
 
 # .c files
 C_SOURCE=$(wildcard ./source/*.c)
