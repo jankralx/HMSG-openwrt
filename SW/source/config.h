@@ -27,7 +27,9 @@ extern "C" {
 //----------------------------------------------------------------------------//
 #define CONFIG_GENERAL_SETTINGS_LEVEL  "GeneralSettings"
 /* Other Definitions */
+#ifndef JSON_CONFIG_FILE_PATH
 #define JSON_CONFIG_FILE_PATH  "./config.json"
+#endif
     
 //----------------------------------------------------------------------------//
 // EXTERNAL TYPES

@@ -12,21 +12,14 @@ H_SOURCE=$(wildcard ./source/*.h)
 # Object files
 OBJ=$(subst .c,.o,$(subst source,objects,$(C_SOURCE)))
 
-# Compiler and linker
-CC=gcc
+# Compiler and linker (can be overridden, e.g. by a cross build)
+CC ?= gcc
 
-# Netbeans original compiler options
-# gcc -lpaho-mqtt3c -pthread   -c -g -MMD -MP -MF "build/Debug/GNU-Linux/manager.o.d" -o build/Debug/GNU-Linux/manager.o manager.c
+# Flags for compiler; CFLAGS/CPPFLAGS/LDFLAGS from the environment are kept
+CFLAGS ?= -g
+CC_FLAGS = -c -pthread -Wall $(CPPFLAGS) $(CFLAGS)
 
-# Flags for compiler
-CC_FLAGS=-c               \
-         -lpaho-mqtt3c    \
-         -pthread         \
-         -Wall            \
-         -ljson-c         \
-         -g               \
-
-LDFLAGS = -lpaho-mqtt3c -pthread -ljson-c -g
+LDLIBS = -lpaho-mqtt3c -pthread -ljson-c
 
 # Command used at clean target
 RM = rm -rf
@@ -38,7 +31,7 @@ all: objFolder $(PROJ_NAME)
 
 $(PROJ_NAME): $(OBJ)
 	@ echo 'Building binary using GCC linker: $@'
-	$(CC) $^ $(LDFLAGS) -o $@
+	$(CC) $^ $(LDFLAGS) $(LDLIBS) -o $@
 	@ echo 'Finished building binary: $@'
 	@ echo ' '
 
