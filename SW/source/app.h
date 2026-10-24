@@ -17,6 +17,13 @@
 // - MQTT updates (new way to handle connecion lost events)                   //
 // - New config file (updates to RAW HAPCAN Frames)                           //
 //----------------------------------------------------------------------------//
+//  1.03     | 24/Oct/2026 |                               | Jan Kral         //
+// - New config field rawHapcanPubSystem: publish HAPCAN system frames as RAW //
+// frames too. Impacted files:                                                //
+//     - hapcanconfig.c version 1.02                                          //
+//     - hapcanconfig.h version 1.02                                          //
+//     - hapcanmqtt.c version 1.02                                            //
+//----------------------------------------------------------------------------//
 
 
 #ifndef APP_H
@@ -34,7 +41,7 @@ extern "C" {
 // EXTERNAL DEFINITIONS
 //----------------------------------------------------------------------------//
 #define APP_SW_MAIN_VERSION  "01"
-#define APP_SW_SUB_VERSION  "12"
+#define APP_SW_SUB_VERSION  "13"
     
 //----------------------------------------------------------------------------//
 // EXTERNAL TYPES

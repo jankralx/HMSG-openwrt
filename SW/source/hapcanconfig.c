@@ -11,6 +11,9 @@
 // - config.json: add fields rawHapcanSubTopics, rawHapcanPubAll,             //
 // rawHapcanPubModules                                                        //
 //----------------------------------------------------------------------------//
+//  1.02     | 24/Oct/2026 |                               | Jan Kral         //
+// - config.json: add field rawHapcanPubSystem                                //
+//----------------------------------------------------------------------------//
 
 /*
  * ----------------------------------------------------------------------------
@@ -56,6 +59,7 @@ static int g_computerID2 = HAPCAN_DEFAULT_CIDx;
 // MQTT <--> Hapcan Raw data config
 static bool enableRawHapcan = false;
 static bool rawHapcanPubAll = false;
+static bool rawHapcanPubSystem = false;
 static char *rawHapcanPubTopic = NULL;
 static int n_rawSubtopics = 0;
 static char **rawHapcanSubTopics = NULL;
@@ -95,6 +99,7 @@ static void getHAPCANConfiguration(void)
     // RAW
     enableRawHapcan = false;
     rawHapcanPubAll = false;
+    rawHapcanPubSystem = false;
     n = n_rawSubtopics;
     n_rawSubtopics = 0;
     for (i = 0; i < n; i++)
@@ -152,6 +157,12 @@ static void getHAPCANConfiguration(void)
     {            
         rawHapcanPubAll = false;
     }    
+    check = config_getBool(CONFIG_GENERAL_SETTINGS_LEVEL, 0, 
+            "rawHapcanPubSystem", 0, NULL, &rawHapcanPubSystem);
+    if(check != EXIT_SUCCESS)
+    {
+        rawHapcanPubSystem = false;
+    }
     check = config_getString(CONFIG_GENERAL_SETTINGS_LEVEL, 0, 
         "rawHapcanPubTopic", 0, NULL, &rawHapcanPubTopic);      
     if(check != EXIT_SUCCESS)
@@ -348,6 +359,9 @@ int hconfig_getConfigBool(hapcanConfigID config, bool *value)
             break;
         case HAPCAN_CONFIG_PUB_ALL:
             *value = rawHapcanPubAll;
+            break;
+        case HAPCAN_CONFIG_PUB_SYSTEM:
+            *value = rawHapcanPubSystem;
             break;
         case HAPCAN_CONFIG_ENABLE_GATEWAY:
             *value = enableGateway;

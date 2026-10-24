@@ -18,6 +18,7 @@
 ],
 "enableRawHapcan": true,
 "rawHapcanPubAll": false,
+"rawHapcanPubSystem": false,
 "rawHapcanPubTopic": "MyRootTopic/RAW/rPiTest1",
 "rawHapcanSubTopics": 
 [

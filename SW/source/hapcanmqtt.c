@@ -11,6 +11,9 @@
 // - config.json: add fields rawHapcanSubTopics, rawHapcanPubAll,             //
 // rawHapcanPubModules                                                        //
 //----------------------------------------------------------------------------//
+//  1.02     | 24/Oct/2026 |                               | Jan Kral         //
+// - config.json: add field rawHapcanPubSystem                                //
+//----------------------------------------------------------------------------//
 
 /*
 * Includes
@@ -228,6 +231,7 @@ int hm_setRawResponseFromCAN(hapcanCANData* hapcanData, char** topic,
 {        
     bool valid;
     bool enable;
+    bool pubSystem;
     int nPubModules;
     int i;
     rawModuleID_t id;
@@ -278,8 +282,15 @@ int hm_setRawResponseFromCAN(hapcanCANData* hapcanData, char** topic,
         }
     }
     valid = valid && enable;
-    // Application messagens only (Frame Type > 0x200)
-    valid = valid && hapcanData->frametype > HAPCAN_START_NORMAL_MESSAGES;
+    // Application messagens only (Frame Type > 0x200), unless system messages
+    // are enabled too (e.g. for HAPCAN Programmer connected over MQTT)
+    check = hconfig_getConfigBool(HAPCAN_CONFIG_PUB_SYSTEM, &pubSystem);
+    if(check == EXIT_FAILURE)
+    {
+        pubSystem = false;
+    }
+    valid = valid && (pubSystem || 
+            (hapcanData->frametype > HAPCAN_START_NORMAL_MESSAGES));
     //-------------------------------------------    
     // Set MQTT message if it is OK to respond
     //-------------------------------------------

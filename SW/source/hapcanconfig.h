@@ -11,6 +11,9 @@
 // - config.json: add fields rawHapcanSubTopics, rawHapcanPubAll,             //
 // rawHapcanPubModules                                                        //
 //----------------------------------------------------------------------------//
+//  1.02     | 24/Oct/2026 |                               | Jan Kral         //
+// - config.json: add field rawHapcanPubSystem                                //
+//----------------------------------------------------------------------------//
 
 #ifndef HAPCANCONFIG_H
 #define HAPCANCONFIG_H
@@ -42,6 +45,7 @@ typedef enum
     HAPCAN_CONFIG_COMPUTER_ID2,
     HAPCAN_CONFIG_ENABLE_RAW,
     HAPCAN_CONFIG_PUB_ALL,
+    HAPCAN_CONFIG_PUB_SYSTEM,
     HAPCAN_CONFIG_RAW_PUB,
     HAPCAN_CONFIG_N_RAW_SUBS,
     HAPCAN_CONFIG_RAW_SUBS,

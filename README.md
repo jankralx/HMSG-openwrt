@@ -245,6 +245,7 @@ In this section, it is possible to configure the following settings:
     | :---               | :---                                                         | :---                                                                                |
     | enableRawHapcan    | enable RAW HAPCAN Frames                                     | *Boolean* (**true** or **false**)                                                   |
     | rawHapcanPubAll    | enable Pub of all application frames                         | *Boolean* (**true** or **false**)                                                   |
+    | rawHapcanPubSystem | enable Pub of system frames too (optional, default false)    | *Boolean* (**true** or **false**)                                                   |
     | rawHapcanPubTopic  | MQTT Raw Publish topic                                       | *String* of MQTT Topic the RAW Messages will be Published to                        |
     | rawHapcanSubTopics | MQTT Raw Subscription topic                                  | *JSON Array* with *Strings* of MQTT Topics the RAW Messages will be Subscribed from |
     | rawHapcanPubModules      | List of modules to have their application messages published | *JSON Array* with a list of modules - see fields below |
@@ -253,9 +254,11 @@ In this section, it is possible to configure the following settings:
     
     *{"Frame":266, "Flags":0, "Module":170, "Group":170, "D0":2, "D1":0, "D2":11, "D3":100, "D4":32, "D5":255, "D6":255, "D7":255}*
     
-    The MQTT RAW Frame is only sent for application messages. It means that whenever a CAN Bus HAPCAN message is read with "Frame" higher than 0x200, the HMSH module transform this message into a JSON String as in the example above, and publishes it to the *rawHapcanPubTopic*. 
+    The MQTT RAW Frame is only sent for application messages. It means that whenever a CAN Bus HAPCAN message is read with "Frame" higher than 0x200, the HMSH module transform this message into a JSON String as in the example above, and publishes it to the *rawHapcanPubTopic*. System messages are published too when *rawHapcanPubSystem* is set (see below).
   
     Also, whenever any JSON String with the given format is received on any of the *rawHapcanSubTopics*, the message is transformed into a HAPCAN Frame, and sent to the BUS. For the JSON string received by the HMSG module, no check is performed for the "Frame" (it means a system message - "Frame" lower than 0x200 - could be sento to the CAN Bus as well).
+
+    If *rawHapcanPubSystem* is set to true, system frames ("Frame" lower than 0x200, e.g. responses to hardware type or firmware requests) are published as well, with the same module selection as application frames. This is needed to use the HAPCAN Programmer over MQTT: set *rawHapcanPubAll* and *rawHapcanPubSystem* to true, use the programmer's publish topic as one of the *rawHapcanSubTopics* (and in *subscribeTopics*), and its subscribe topic as *rawHapcanPubTopic*.
 
     If *rawHapcanPubAll* is set to true, all application frames are published to the configured rawHapcanPubTopic. Otherwise, only the modules configured on the field *rawHapcanPubModules* are published. The fields to be added are:
     | Field                | Description                               | Possible Values                |
@@ -271,6 +274,7 @@ In this section, it is possible to configure the following settings:
   ``` json
     "enableRawHapcan": true,
     "rawHapcanPubAll": false,
+    "rawHapcanPubSystem": false,
     "rawHapcanPubTopic": "MyRootTopic/RAW/rPiTest1",
     "rawHapcanSubTopics": 
     [
